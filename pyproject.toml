@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ledger-reconciler"
+version = "0.1.0"
+description = "Automated multi-pass bank reconciliation engine with break classification and Streamlit dashboard"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Sankar Kalyanakumar", email = "karthicks399@gmail.com" }]
+keywords = ["finance", "reconciliation", "banking", "data-engineering", "rag"]
+
+dependencies = [
+    "streamlit>=1.32",
+    "pandas>=2.2",
+    "plotly>=5.20",
+    "python-dateutil>=2.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.1",
+    "pytest-cov>=5.0",
+    "ruff>=0.4",
+    "mypy>=1.9",
+]
+
+[project.scripts]
+ledger-reconciler = "ledger_reconciler.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
